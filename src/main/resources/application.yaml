@@ -1,0 +1,31 @@
+server:
+    port: 8090
+    servlet:
+        context-path: /payment-gateway-api
+springdoc:
+    swagger-ui:
+        enabled: true
+    api-docs:
+        enabled: true
+spring:
+    jackson:
+        deserialization:
+            accept-float-as-int: false
+
+management:
+    endpoint:
+        health:
+            probes:
+                enabled: true
+    server:
+        port: 8091
+
+payment-gateway:
+    acquiring-bank-configuration:
+        host: ${ACQUIRING_BANK_GATEWAY_URL:http://localhost:8080}
+        socketTimeout: 10000
+        connectionTimeout: 10000
+    rest-client-configuration:
+        timeout: 5000
+        maxConnectionsPerRoute: 100
+        maxPoolSize: 200

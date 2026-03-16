@@ -1,0 +1,82 @@
+### Should return Http Status:201 with Authorized status
+
+POST http://localhost:8090/payment-gateway-api/payment
+Accept: application/json
+Content-Type: application/json
+#Idempotency-Key: AA69F5EF-7763-455F-BE6A-23D8093B1DD3
+Idempotency-Key:
+
+{
+    "card_number": "2222405343248871",
+    "expiry_month": 12,
+    "expiry_year": 2028,
+    "currency": "GBP",
+    "amount": 100,
+    "cvv": "123"
+}
+
+### Should return Http Status:201 with Unauthorized status
+
+POST http://localhost:8090/payment-gateway-api/payment
+Accept: application/json
+Content-Type: application/json
+Idempotency-Key: AA69F5EF-7763-455F-BE6A-23D8093B1DD3
+
+{
+    "card_number": "2222405343248872",
+    "expiry_month": 12,
+    "expiry_year": 2028,
+    "currency": "GBP",
+    "amount": 100,
+    "cvv": "123"
+}
+
+### Should return Http Status:400 with ProblemDetails
+
+POST http://localhost:8090/payment-gateway-api/payment
+Accept: application/json
+Content-Type: application/json
+Idempotency-Key: AA69F5EF-7763-455F-BE6A-23D8093B1DD3
+
+{
+    "card_number": "2222405343248871",
+    "expiry_year": 2025,
+    "expiry_month": 3,
+    "currency": "GBP",
+    "cvv": "123"
+}
+
+### Should return Http Status:503 with ProblemDetails
+POST http://localhost:8090/payment-gateway-api/payment
+Accept: application/json
+Content-Type: application/json
+Idempotency-Key: AA69F5EF-7763-455F-BE6A-23D8093B1DD3
+
+{
+    "card_number": "2222405343248870",
+    "expiry_month": 12,
+    "expiry_year": 2028,
+    "currency": "GBP",
+    "amount": 100,
+    "cvv": "123"
+}
+
+
+### Should return Http status:400
+GET http://localhost:8090/payment-gateway-api/payment/825b89e4-7862-4d27-adc0-48aea0244e82
+Accept: application/json
+
+### For expired card number
+POST http://localhost:8090/payment-gateway-api/payment
+Accept: application/json
+Content-Type: application/json
+Idempotency-Key: AA69F5EF-7763-455F-BE6A-23D8093B1DD3
+
+{
+    "card_number": "2222405343248871",
+    "expiry_month": 3,
+    "expiry_year": 2026,
+    "currency": "GBP",
+    "amount": 100,
+    "cvv": "123"
+}

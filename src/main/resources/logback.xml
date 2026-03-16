@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%-5p [%d{yyyy-MM-dd HH:mm:ss.SSS}] CorrelationID=[%X{Correlation-Id:-NA}] %logger: %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+    <logger name="com.demo.payment.gateway.service" level="DEBUG" />
+    <logger name="com.demo.payment.gateway.client" level="INFO" />
+    <logger name="com.demo.payment.gateway" level="${LOGBACK_LEVEL:-INFO}" />
+</configuration>
